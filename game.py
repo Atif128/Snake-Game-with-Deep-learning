@@ -5,14 +5,38 @@ import math
 from tqdm import tqdm
 import numpy as np
 
+# Colors
+BACKGROUND_COLOR = (30, 30, 30)
+GRID_COLOR = (40, 40, 40)
+SNAKE_COLOR = (0, 255, 128)
+APPLE_COLOR = (255, 80, 80)
+
+def display_grid(display):
+    for x in range(0, 500, 10):
+        pygame.draw.line(display, GRID_COLOR, (x, 0), (x, 500))
+    for y in range(0, 500, 10):
+        pygame.draw.line(display, GRID_COLOR, (0, y), (500, y))
+
+def display_score(score, display):
+    font = pygame.font.SysFont("arial", 20)
+    text = font.render("Score: " + str(score), True, (200, 200, 200))
+    display.blit(text, (10, 10))
 
 def display_snake(snake_position, display):
-    for position in snake_position:
-        pygame.draw.rect(display, (255, 0, 0), pygame.Rect(position[0], position[1], 10, 10))
-
+    for i, position in enumerate(snake_position):
+        pygame.draw.rect(display, SNAKE_COLOR, pygame.Rect(position[0], position[1], 10, 10))
+        # Draw border for segments
+        pygame.draw.rect(display, BACKGROUND_COLOR, pygame.Rect(position[0], position[1], 10, 10), 1)
+        
+        if i == 0: # Head
+            # Draw simple eyes
+            pygame.draw.circle(display, (30, 30, 30), (position[0] + 3, position[1] + 3), 1)
+            pygame.draw.circle(display, (30, 30, 30), (position[0] + 7, position[1] + 3), 1)
 
 def display_apple(apple_position, display):
-    pygame.draw.rect(display, (0, 255, 0), pygame.Rect(apple_position[0], apple_position[1], 10, 10))
+    # Draw apple as a circle
+    center = (apple_position[0] + 5, apple_position[1] + 5)
+    pygame.draw.circle(display, APPLE_COLOR, center, 5)
 
 
 def starting_positions():
@@ -162,10 +186,12 @@ def play_game(snake_start, snake_position, apple_position, button_direction, sco
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 crashed = True
-        display.fill((255, 255, 255))
+        display.fill(BACKGROUND_COLOR)
+        display_grid(display)
 
         display_apple(apple_position, display)
         display_snake(snake_position, display)
+        display_score(score, display)
 
         snake_position, apple_position, score = generate_snake(snake_start, snake_position, apple_position,
                                                                button_direction, score)

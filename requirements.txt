@@ -1,0 +1,6 @@
+tensorflow
+pygame
+numpy
+tqdm
+h5py
+matplotlib

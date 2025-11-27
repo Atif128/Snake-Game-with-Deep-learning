@@ -1,8 +1,10 @@
 from game import *
+from tqdm import tqdm
 
 def generate_training_data(display, clock):
     training_data_x = []
     training_data_y = []
+    game_scores = []
     training_games = 1000
     steps_per_game = 2000
 
@@ -32,8 +34,10 @@ def generate_training_data(display, clock):
 
             snake_position, apple_position, score = play_game(snake_start, snake_position, apple_position,
                                                               button_direction, score, display, clock)
+        
+        game_scores.append(score)
 
-    return training_data_x, training_data_y
+    return training_data_x, training_data_y, game_scores
 
 
 def generate_training_data_y(snake_position, angle_with_apple, button_direction, direction, training_data_y,

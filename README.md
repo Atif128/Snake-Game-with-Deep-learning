@@ -3,4 +3,4 @@ Developing a snake game using python and pygame which will use a neural network 
 
 To know more about algorithm used in this code you can follow this blog https://theailearner.com/2018/04/19/snake-game-with-deep-learning/
 
-You can also see this https://www.youtube.com/watch?v=ukEkn3bvi4w
+To run the project you just need to go to main.py and run it just check the dependencies beforehand
